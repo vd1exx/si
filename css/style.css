@@ -553,8 +553,139 @@ body {
     .controls {
         gap: 17px;
     }
-
     .track-title {
         font-size: 13px;
     }
+}
+
+/* ==========================================
+   ESTÉTICA COLLAGE / SCRAPBOOK
+   Decoración visual inspirada en la referencia.
+========================================== */
+
+body {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(153, 188, 255, .24), transparent 18%),
+        radial-gradient(circle at 82% 70%, rgba(255, 150, 203, .16), transparent 20%),
+        linear-gradient(135deg, #172552 0%, #26348a 48%, #5b2e79 100%);
+}
+
+body::before,
+body::after {
+    content: "♪  ☆  ♫  ☆  ♪";
+    position: fixed;
+    z-index: 4;
+    width: 160px;
+    color: rgba(255, 255, 255, .92);
+    font: 900 30px/1.7 Georgia, serif;
+    letter-spacing: 14px;
+    text-align: center;
+    text-shadow:
+        2px 2px 0 #b6b9ff,
+        -2px -2px 0 rgba(255, 255, 255, .55);
+    pointer-events: none;
+    opacity: .85;
+    transform: rotate(-8deg);
+}
+
+body::before {
+    left: 18px;
+    top: 18px;
+}
+
+body::after {
+    right: 18px;
+    bottom: 18px;
+    transform: rotate(8deg);
+}
+
+.slideshow {
+    background: #26317b;
+}
+
+.slide img {
+    filter: saturate(.72) contrast(.92) hue-rotate(7deg);
+}
+
+.overlay {
+    background:
+        linear-gradient(rgba(38, 47, 122, .34), rgba(87, 54, 128, .30)),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .12), transparent 25%);
+    mix-blend-mode: multiply;
+}
+
+.music-player {
+    min-height: 92px;
+    padding: 11px 20px;
+    border: 5px solid rgba(255, 255, 255, .9);
+    border-right-color: rgba(23, 27, 84, .75);
+    border-bottom-color: rgba(23, 27, 84, .75);
+    border-radius: 10px;
+    background:
+        linear-gradient(100deg, rgba(49, 58, 147, .88), rgba(128, 67, 145, .82)),
+        #343c94;
+    box-shadow:
+        0 15px 35px rgba(12, 12, 45, .48),
+        inset 0 0 20px rgba(255, 255, 255, .08);
+    backdrop-filter: blur(10px);
+}
+
+.track-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
+}
+
+.track-artist {
+    color: #d4d8ff;
+}
+
+.play-btn {
+    width: 42px;
+    height: 42px;
+    color: #fff;
+    background: #9a95e9;
+    border: 3px solid rgba(255, 255, 255, .25);
+    box-shadow: 0 5px 14px rgba(28, 20, 88, .42);
+}
+
+.play-btn:hover {
+    background: #ef8eaf;
+}
+
+.icon-btn {
+    color: #e1e3ff;
+}
+
+.secondary-btn.active {
+    color: #ff95be;
+}
+
+.progress-bar,
+.volume-bar {
+    accent-color: #ff98bd;
+}
+
+.player-art {
+    z-index: 6;
+}
+
+.player-art img {
+    border: 6px solid #fff;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-radius: 20px;
+    box-shadow:
+        9px 10px 0 rgba(104, 50, 128, .78),
+        0 22px 45px rgba(17, 13, 55, .48);
+}
+
+body:not(.player-mini) .music-player {
+    border-top-color: #71ea75;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+    box-shadow:
+        0 -4px 18px rgba(88, 232, 112, .25),
+        0 15px 35px rgba(12, 12, 45, .48),
+        inset 0 0 20px rgba(255, 255, 255, .08);
 }

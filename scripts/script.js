@@ -163,6 +163,9 @@
     const closePlayerBtn = document.getElementById("close-player-btn");
     const expandBtn = document.getElementById("expand-btn");
     const qaSection = document.getElementById("qa-section");
+    const qaCloseBtn = document.getElementById("qa-close-btn");
+    const artistDisc = document.getElementById("artist-disc");
+    const artistDiscImage = document.getElementById("artist-disc-image");
 
     const playlistBtn = document.getElementById("playlist-btn");
     const playlistPanel = document.getElementById("playlist-panel");
@@ -565,6 +568,15 @@
     async function showArtistGif(artist) {
         if (!songGif || !songGifImg) return;
 
+        // Solo PH0NK1DD usa el GIF de artista; el resto conserva su portada.
+        if (artist !== "PH0NK1DD") {
+            hideArtistGif();
+            if (document.body.classList.contains("player-mini")) {
+                updatePlayerArt();
+            }
+            return;
+        }
+
         const token = ++gifToken;
 
         hideArtistGif();
@@ -674,6 +686,7 @@
             button.addEventListener("click", () => {
                 if (index === currentSong) {
                     // Si tocás la canción actual, hace play / pausa.
+                    setMiniMode(true);
                     toggleMusic();
                 } else {
                     loadSong(index, true);
@@ -855,26 +868,37 @@
             playerArtImage.src = `${toUrl("src/gifs/ph0nk1dd.gif")}?t=${Date.now()}`;
             playerArtImage.alt = "Imagen de PH0NK1DD";
             playerArt.hidden = false;
+            if (artistDiscImage) {
+                artistDiscImage.src = `${toUrl("src/gifs/ph0nk1dd.gif")}?t=${Date.now()}`;
+                artistDiscImage.alt = "GIF de PH0NK1DD";
+            }
         } else if (song.cover) {
             playerArtImage.src = toUrl(song.cover);
             playerArtImage.alt = `Portada grande de ${song.artist}`;
             playerArt.hidden = false;
+            if (artistDiscImage) {
+                artistDiscImage.src = toUrl(song.cover);
+                artistDiscImage.alt = `Portada de ${song.artist}`;
+            }
         } else {
             playerArtImage.removeAttribute("src");
             playerArt.hidden = true;
+            if (artistDiscImage) artistDiscImage.removeAttribute("src");
         }
     }
 
     function setMiniMode(mini) {
         const isMini = document.body.classList.contains("player-mini");
 
-        if (isMini === mini) return;
+        if (isMini === mini && !document.body.classList.contains("qa-maximized")) return;
 
         closePlaylist();
 
         const first = player.getBoundingClientRect();
 
         document.body.classList.toggle("player-mini", mini);
+        document.body.classList.remove("qa-maximized");
+        if (artistDisc) artistDisc.hidden = true;
         updatePlayerArt();
 
         if (qaSection) {
@@ -897,8 +921,21 @@
         log(mini ? "Reproductor achicado" : "Reproductor agrandado");
     }
 
-    closePlayerBtn.addEventListener("click", () => setMiniMode(true));
+    function maximizeQaMode() {
+        closePlaylist();
+        document.body.classList.remove("player-mini");
+        document.body.classList.add("qa-maximized");
+        if (qaSection) qaSection.setAttribute("aria-hidden", "false");
+        if (artistDisc) {
+            artistDisc.hidden = false;
+            updatePlayerArt();
+        }
+    }
+
+    closePlayerBtn.addEventListener("click", maximizeQaMode);
     expandBtn.addEventListener("click", () => setMiniMode(false));
+    qaCloseBtn?.addEventListener("click", maximizeQaMode);
+    artistDisc?.addEventListener("click", () => setMiniMode(true));
 
 
     /* ==========================================
@@ -909,6 +946,10 @@
         currentSong = (index + playlist.length) % playlist.length;
 
         const song = playlist[currentSong];
+
+        if (autoplay) {
+            setMiniMode(true);
+        }
 
         autoplayOnLoad = autoplay;
         candidates = buildCandidates(song.src);
@@ -1043,6 +1084,7 @@
 
         // El ecualizador de la lista solo se mueve si está sonando.
         playlistPanel.classList.toggle("is-playing", !audio.paused);
+        artistDisc?.classList.toggle("is-playing", !audio.paused);
     }
 
     async function toggleMusic() {
